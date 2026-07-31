@@ -25,6 +25,7 @@ set   showcmd			" show command at bottom after executing
 set   smartcase			" ignore case unless upper case used (searching)
 set   softtabstop=4		" hitting tab gets you 4 spaces
 set   tags=./tags,./../tags	" default tags
+set   termguicolors
 set   title                     " set xterm titles when editing
 set   updatetime=300            " shorter error messages
 set   viminfo='20,\"50		" read/write a .viminfo file, don't store more
