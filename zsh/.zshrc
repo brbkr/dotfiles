@@ -1,4 +1,5 @@
 [ -f /etc/zshrc ] && . /etc/zshrc
+[ -f ~/.zshrc-local ] && . ~/.zshrc-local
 
 export PATH=$PATH:/usr/local/zfs/bin:/usr/local/bin
 export PS1="; "
