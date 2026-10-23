@@ -1,20 +1,92 @@
--- Launch or Focus Firefox with ⌘F1
-hs.hotkey.bind({"cmd"}, 'F1', function()
-  hs.application.launchOrFocus("/Applications/Firefox.app")
-end)
-
--- Launch or Focus Terminal with ⌘F2
-hs.hotkey.bind({"cmd"}, 'F2', function()
+-- Launch or Focus Terminal with Ctrl-⌘-1
+hs.hotkey.bind({"ctrl-cmd"}, '1', function()
   hs.application.launchOrFocus("/Applications/Ghostty.app")
 end)
 
--- Launch or Focus Teams with ⌘F3
-hs.hotkey.bind({"cmd"}, 'F3', function()
+-- Launch or Focus Firefox with Ctrl-⌘-2
+hs.hotkey.bind({"ctrl-cmd"}, '2', function()
+  hs.application.launchOrFocus("/Applications/Firefox.app")
+end)
+
+-- Launch or Focus Teams with Ctrl-⌘-3
+hs.hotkey.bind({"ctrl-cmd"}, '3', function()
   hs.application.launchOrFocus("/Applications/Microsoft Teams.app")
 end)
 
--- Launch or Focus Outlook with ⌘F4
-hs.hotkey.bind({"cmd"}, 'F4', function()
+-- Launch or Focus Outlook with Ctrl-⌘-4
+hs.hotkey.bind({"ctrl-cmd"}, '4', function()
   hs.application.launchOrFocus("/Applications/Microsoft Outlook.app")
 end)
 
+-- Launch or Focus OneNote with Ctrl-⌘-5
+hs.hotkey.bind({"ctrl-cmd"}, '5', function()
+  hs.application.launchOrFocus("/Applications/Microsoft OneNote.app")
+end)
+
+-- Launch or Focus Obsidian with Ctrl-⌘-6
+hs.hotkey.bind({"ctrl-cmd"}, '6', function()
+  hs.application.launchOrFocus("/Applications/Obsidian.app")
+end)
+
+-- Launch or Focus Zoom with Ctrl-⌘-7
+hs.hotkey.bind({"ctrl-cmd"}, '7', function()
+  hs.application.launchOrFocus("/Applications/zoom.us.app")
+end)
+
+-- Launch or Focus Spotify with Ctrl-⌘-8
+hs.hotkey.bind({"ctrl-cmd"}, '8', function()
+  hs.application.launchOrFocus("/Applications/Spotify.app")
+end)
+
+-- Launch or Focus Cursor with Ctrl-⌘-9
+hs.hotkey.bind({"ctrl-cmd"}, '9', function()
+  hs.application.launchOrFocus("/Applications/Cursor.app")
+end)
+
+-- Snap the focused window to a fraction of its screen (no animation)
+local function snap(unit)
+  local win = hs.window.focusedWindow()
+  if win then
+    win:moveToUnit(unit, 0)
+  end
+end
+
+-- Left Half with Shift-Alt-Left
+hs.hotkey.bind({"shift-alt"}, "left", function()
+  snap(hs.layout.left50)
+end)
+
+-- Right Half with Shift-Alt-Right
+hs.hotkey.bind({"shift-alt"}, "right", function()
+  snap(hs.layout.right50)
+end)
+
+-- Maximize with Shift-Alt-Return
+hs.hotkey.bind({"shift-alt"}, "return", function()
+  snap(hs.layout.maximized)
+end)
+
+-- Top-Left with Shift-Alt-U
+hs.hotkey.bind({"shift-alt"}, "u", function()
+  snap(hs.geometry.rect(0, 0, 0.5, 0.5))
+end)
+
+-- Top-Right with Shift-Alt-I
+hs.hotkey.bind({"shift-alt"}, "i", function()
+  snap(hs.geometry.rect(0.5, 0, 0.5, 0.5))
+end)
+
+-- Bottom-Left with Shift-Alt-J
+hs.hotkey.bind({"shift-alt"}, "j", function()
+  snap(hs.geometry.rect(0, 0.5, 0.5, 0.5))
+end)
+
+-- Bottom-Right with Shift-Alt-K
+hs.hotkey.bind({"shift-alt"}, "k", function()
+  snap(hs.geometry.rect(0.5, 0.5, 0.5, 0.5))
+end)
+
+-- Center with Shift-Alt-C
+hs.hotkey.bind({"shift-alt"}, "c", function()
+  snap(hs.geometry.rect(0.1, 0.02, 0.8, 0.96))
+end)
