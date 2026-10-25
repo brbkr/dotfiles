@@ -4,7 +4,7 @@
 set noai			" autoindenting is enabled in autocmd
 set   autowrite			" write file if we're going to change buffer
 set   backspace=indent,eol,start
-set   background=dark
+" set   background=dark
 set nobackup			" don't keep a backup file
 set   cinoptions=(0		" second line after ( should align after (
 set   cmdheight=2		" command height, need at least 2 with quickfix

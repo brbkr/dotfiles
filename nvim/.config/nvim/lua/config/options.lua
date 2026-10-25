@@ -20,7 +20,7 @@ vim.opt.hlsearch = true
 vim.opt.incsearch = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
-vim.opt.background = "dark"
+-- vim.opt.background = "dark"
 vim.opt.termguicolors = true
 vim.opt.visualbell = false
 
