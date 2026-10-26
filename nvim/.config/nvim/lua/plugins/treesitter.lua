@@ -1,9 +1,9 @@
--- nvim-treesitter rewrite (Nvim 0.12+). Requires `tree-sitter` CLI on PATH.
--- Install CLI: scripts/install-tree-sitter-cli.sh
+local paths = require("config.paths")
+
 return {
   {
     "nvim-treesitter/nvim-treesitter",
-    lazy = false,
+    event = { "BufReadPost", "BufNewFile" },
     build = ":TSUpdate",
     config = function()
       local cargo_bin = vim.fs.joinpath(vim.env.HOME, ".cargo", "bin")
@@ -11,13 +11,12 @@ return {
         vim.env.PATH = cargo_bin .. ":" .. vim.env.PATH
       end
 
-      local install_dir = vim.fs.normalize(vim.fn.stdpath("data") .. "/site")
+      local install_dir = paths.treesitter_install_dir()
       require("nvim-treesitter").setup({ install_dir = install_dir })
 
       if vim.fn.executable("tree-sitter") ~= 1 then
         vim.notify(
-          "tree-sitter CLI not on PATH — run :checkhealth nvim-treesitter\n"
-            .. "Install: ~/.config/nvim/scripts/install-tree-sitter-cli.sh",
+          "tree-sitter CLI not on PATH — run :checkhealth nvim-treesitter",
           vim.log.levels.WARN
         )
       end

@@ -15,15 +15,26 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Setup lazy.nvim (mapleader must already be set in init.lua)
+local paths = require("config.paths")
+local on_nfs = paths.data_on_nfs()
+
 require("lazy").setup({
   spec = {
     { import = "plugins" },
   },
-  install = { colorscheme = { "mellifluous", "koda", "habamax" } },
-  checker = { enabled = true },
+  install = { colorscheme = { "mellifluous", "habamax" } },
+  -- Git status across ~15 plugins on NFS is costly; check manually with :Lazy
+  checker = { enabled = false },
+  change_detection = {
+    enabled = true,
+    notify = not on_nfs,
+  },
+  readme = { enabled = false },
   performance = {
+    cache = { enabled = true },
+    reset_packpath = true,
     rtp = {
+      reset = true,
       disabled_plugins = {
         "gzip",
         "matchit",

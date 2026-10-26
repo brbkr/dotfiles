@@ -22,7 +22,7 @@ xterm-title()
 
 if is_interactive; then
     set -o history              # enable history
-    [ -f ~/.fzf.bash ] && source ~/.fzf.bash
+    #[ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
     # PWD in xterm title
     PROMPT_COMMAND='xterm-title ${PWD/#$HOME/~} [${HOSTNAME%%.*}]'
@@ -44,5 +44,6 @@ if is_interactive; then
     fi
 fi
 
+[ -f ~/.cargo/env ] && source ~/.cargo/env
 [ -f ~/.bashrc_local ] && source ~/.bashrc_local
-. "$HOME/.cargo/env"
+

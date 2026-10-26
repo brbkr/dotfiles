@@ -1,8 +1,4 @@
--- Disable netrw in favor of oil.nvim (see lua/plugins/ui.lua)
-vim.g.loaded_netrw = 1
-vim.g.loaded_netrwPlugin = 1
-
-vim.opt.number = true
+vim.opt.number = false
 vim.opt.relativenumber = false
 vim.opt.scrolloff = 4
 vim.opt.signcolumn = "yes"

@@ -2,10 +2,6 @@ local map = vim.keymap.set
 
 map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
-map("n", "<leader>je", function()
-  require("oil").open()
-end, { desc = "Open file explorer (oil)" })
-
 map("n", "<leader>jl", "<cmd>cd %:h<CR>", { desc = "cd to file directory" })
 
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })

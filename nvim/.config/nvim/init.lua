@@ -60,6 +60,12 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
+-- Must disable netrw before any plugin/rtp setup to prevent VimEnter autocommand errors
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+-- Primary config here (NFS). Derived data: nvim() in ~/.bashrc + cache/state in ~/.bash_profile_local.
+require("config.paths")
 require("config.ghost")
 require("config.lazy")
 require("config.options")

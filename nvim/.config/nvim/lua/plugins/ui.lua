@@ -1,6 +1,16 @@
 return {
   {
     "stevearc/oil.nvim",
+    lazy = false,
+    keys = {
+      {
+        "<leader>je",
+        function()
+          require("oil").open()
+        end,
+        desc = "Open file explorer (oil)",
+      },
+    },
     config = function()
       require("oil").setup({
         default_file_explorer = true,
