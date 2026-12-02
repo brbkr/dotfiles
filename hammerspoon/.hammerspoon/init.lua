@@ -3,6 +3,20 @@ hs.hotkey.bind({"ctrl-cmd"}, '1', function()
   hs.application.launchOrFocus("/Applications/Ghostty.app")
 end)
 
+local ghosttyBundleID = "com.mitchellh.ghostty"
+
+hs.hotkey.bind({"cmd", "alt"}, "Return", function()
+    local app = hs.application.get(ghosttyBundleID)
+    if not app then
+        -- Launches Ghostty (automatically opens one initial window)
+        hs.application.launchOrFocusByBundleID(ghosttyBundleID)
+    else
+        -- Brings Ghostty to the front and triggers "New Window"
+        app:activate()
+        app:selectMenuItem({"File", "New Window"})
+    end
+end)
+
 -- Launch or Focus Firefox with Ctrl-⌘-2
 hs.hotkey.bind({"ctrl-cmd"}, '2', function()
   hs.application.launchOrFocus("/Applications/Firefox.app")
@@ -89,4 +103,9 @@ end)
 -- Center with Shift-Alt-C
 hs.hotkey.bind({"shift-alt"}, "c", function()
   snap(hs.geometry.rect(0.1, 0.02, 0.8, 0.96))
+end)
+
+-- Top/center for Zoom
+hs.hotkey.bind({"shift-alt"}, "z", function()
+  snap(hs.geometry.rect(0.2, 0.01, 0.6, 0.6))
 end)
