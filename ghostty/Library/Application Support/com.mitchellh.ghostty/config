@@ -26,10 +26,10 @@
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
 
-#font-family = Iosevka Term
+font-family = Iosevka Term
 #font-family = Maple Mono
 #font-family = JetBrainsMono Nerd Font
-font-family = Monospace
+#font-family = Monospace
 font-size = 16
 #theme = light:Melange Light,dark:Melange Dark
 #theme = light:Flexoki Light,dark:Pnevma
