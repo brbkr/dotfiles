@@ -1,0 +1,89 @@
+#!/bin/sh
+# Generate light and dark Ghostty themes from the current macOS wallpaper.
+#
+# Uses hellwal (brew install hellwal). Writes
+# ~/.config/ghostty/themes/wallpaper-{light,dark}; pair with
+#   theme = light:wallpaper-light,dark:wallpaper-dark
+# in the Ghostty config so Ghostty follows macOS appearance on its own.
+#
+# Usage: ghostty-wallpaper-theme [-f] [IMAGE]
+#   -f      regenerate even if nothing relevant changed
+#   IMAGE   use this image instead of the current desktop picture
+
+set -eu
+
+PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+
+# Flags passed to hellwal for both modes (--dark / --light is added per mode).
+# Editing this script, or the template, makes the next run regenerate.
+# --skip-term-colors only stops hellwal from recoloring the terminal it runs
+# in; it never affects the generated files.
+HELLWAL_FLAGS="--comfort-mode --skip-term-colors --quiet"
+
+force=0
+if [ "${1:-}" = "-f" ]; then
+	force=1
+	shift
+fi
+
+template_dir=${HELLWAL_TEMPLATES:-$HOME/.config/hellwal/templates}
+template=ghostty-wallpaper.theme
+themes_dir=${XDG_CONFIG_HOME:-$HOME/.config}/ghostty/themes
+work=${XDG_CACHE_HOME:-$HOME/.cache}/ghostty-wallpaper-theme
+
+command -v hellwal >/dev/null 2>&1 || {
+	echo "ghostty-wallpaper-theme: hellwal not found (brew install hellwal)" >&2
+	exit 1
+}
+[ -f "$template_dir/$template" ] || {
+	echo "ghostty-wallpaper-theme: missing $template_dir/$template (stow hellwal)" >&2
+	exit 1
+}
+
+if [ -n "${1:-}" ]; then
+	wallpaper=$1
+else
+	# `picture of desktop 1` returns a POSIX path. (Use desktop 1, not
+	# "every desktop": that joins paths with commas, which paths may contain.)
+	wallpaper=$(osascript -e 'tell application "System Events" to get picture of desktop 1' 2>/dev/null || true)
+fi
+
+# Dynamic/Aerial/solid-color wallpapers have no usable image file: keep the
+# themes we already have.
+if [ -z "$wallpaper" ] || [ ! -f "$wallpaper" ]; then
+	exit 0
+fi
+
+mkdir -p "$work" "$themes_dir"
+
+# Anything that changes the output: wallpaper, this script, the template.
+stamp="$wallpaper|$(stat -f %m "$wallpaper")|$(cat "$0" "$template_dir/$template" | cksum)"
+if [ "$force" -eq 0 ] \
+	&& [ -f "$themes_dir/wallpaper-dark" ] && [ -f "$themes_dir/wallpaper-light" ] \
+	&& [ "$(cat "$work/stamp" 2>/dev/null || true)" = "$stamp" ]; then
+	exit 0
+fi
+
+for mode in dark light; do
+	out=$work/$mode
+	mkdir -p "$out"
+	rm -f "$out/$template"
+	# shellcheck disable=SC2086
+	hellwal -i "$wallpaper" "--$mode" $HELLWAL_FLAGS \
+		-f "$template_dir" -o "$out" >/dev/null
+	[ -s "$out/$template" ] || {
+		echo "ghostty-wallpaper-theme: hellwal produced no $mode theme" >&2
+		exit 1
+	}
+done
+
+# Only touch the real themes once both generated, and replace atomically.
+for mode in dark light; do
+	cp "$work/$mode/$template" "$themes_dir/.wallpaper-$mode.tmp"
+	mv -f "$themes_dir/.wallpaper-$mode.tmp" "$themes_dir/wallpaper-$mode"
+done
+printf '%s\n' "$stamp" >"$work/stamp"
+
+# Ghostty reloads its config (and themes) on SIGUSR2. No-op if not running.
+pkill -USR2 -x ghostty 2>/dev/null || true

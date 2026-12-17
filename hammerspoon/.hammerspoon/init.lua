@@ -5,7 +5,7 @@ end)
 
 local ghosttyBundleID = "com.mitchellh.ghostty"
 
-hs.hotkey.bind({"cmd", "alt"}, "Return", function()
+hs.hotkey.bind({"cmd", "ctrl"}, "Return", function()
     local app = hs.application.get(ghosttyBundleID)
     if not app then
         -- Launches Ghostty (automatically opens one initial window)
@@ -16,6 +16,36 @@ hs.hotkey.bind({"cmd", "alt"}, "Return", function()
         app:selectMenuItem({"File", "New Window"})
     end
 end)
+
+-- Regenerate Ghostty themes from the desktop wallpaper whenever it changes.
+-- The script no-ops if the wallpaper is unchanged, so spurious triggers
+-- (e.g. Index.plist touched on lock/wake) are cheap.
+local wallpaperThemeScript = os.getenv("HOME") .. "/bin/ghostty-wallpaper-theme"
+local wallpaperStoreDir = os.getenv("HOME") .. "/Library/Application Support/com.apple.wallpaper/Store"
+local wallpaperThemeTask = nil
+local wallpaperThemeTimer = nil
+
+local function updateGhosttyTheme()
+  if wallpaperThemeTask and wallpaperThemeTask:isRunning() then
+    -- Something changed mid-run; run again once it finishes.
+    wallpaperThemeTimer = hs.timer.doAfter(2, updateGhosttyTheme)
+    return
+  end
+  wallpaperThemeTask = hs.task.new(wallpaperThemeScript, function(code, _, stderr)
+    if code ~= 0 then
+      hs.printf("ghostty-wallpaper-theme exited %d: %s", code, stderr)
+    end
+  end)
+  wallpaperThemeTask:start()
+end
+
+wallpaperThemeWatcher = hs.pathwatcher.new(wallpaperStoreDir, function()
+  if wallpaperThemeTimer then wallpaperThemeTimer:stop() end
+  wallpaperThemeTimer = hs.timer.doAfter(1, updateGhosttyTheme)
+end):start()
+
+-- Catch up on anything missed while Hammerspoon wasn't running.
+updateGhosttyTheme()
 
 -- Launch or Focus Firefox with Ctrl-⌘-2
 hs.hotkey.bind({"ctrl-cmd"}, '2', function()

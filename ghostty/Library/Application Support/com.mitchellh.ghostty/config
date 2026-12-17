@@ -28,15 +28,19 @@
 
 #font-family = Iosevka Term
 #font-family = Maple Mono
-font-family = JetBrainsMono Nerd Font
-font-size = 12
+#font-family = JetBrainsMono Nerd Font
+font-family = Monospace
+font-size = 16
 #theme = light:Melange Light,dark:Melange Dark
 #theme = light:Flexoki Light,dark:Pnevma
 #theme = light:Dawnfox,dark:Zenbones Dark
 #theme = light:Melange Light,dark:Melange Dark
 #theme = light:Monokai Pro Light Sun,dark:Monokai Pro
 #theme = light:Zenbones Light,dark:Zenwritten Dark
-theme = Zenwritten Dark
+#theme = Zenwritten Dark
+# Generated from the macOS wallpaper by ~/bin/ghostty-wallpaper-theme
+# (triggered by Hammerspoon); lives in ~/.config/ghostty/themes.
+theme = light:wallpaper-light,dark:wallpaper-dark
 #theme = Cursor Dark
 #theme = light:Builtin Solarized Light,dark:Builtin Solarized Dark
 #theme = light:Rose Pine Dawn,dark:Rose Pine Moon

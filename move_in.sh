@@ -26,3 +26,14 @@ if [ ! -d ~/.fzf ]; then
 fi
 
 (cd ~/dotfiles; stow */)
+
+# Wallpaper-driven Ghostty themes (macOS): needs hellwal; Hammerspoon keeps
+# them updated afterwards.
+if [ "$(uname)" = Darwin ]; then
+	if command -v brew >/dev/null 2>&1 && ! command -v hellwal >/dev/null 2>&1; then
+		brew install hellwal
+	fi
+	if command -v hellwal >/dev/null 2>&1; then
+		~/bin/ghostty-wallpaper-theme -f || true
+	fi
+fi
